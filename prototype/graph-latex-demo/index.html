@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical Problems Graph - Interactive Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <!-- D3.js for interactive graphs -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mathematical Open Problems Knowledge Graph</h1>
+            <p>Interactive prototype demonstrating draggable nodes with LaTeX support</p>
+        </header>
+        
+        <div class="controls">
+            <button id="add-node">Add Problem</button>
+            <button id="add-connection">Add Connection</button>
+            <button id="reset-layout">Reset Layout</button>
+            <div class="field-filters">
+                <label><input type="checkbox" value="topology" checked> Topology</label>
+                <label><input type="checkbox" value="number_theory" checked> Number Theory</label>
+                <label><input type="checkbox" value="analysis" checked> Analysis</label>
+                <label><input type="checkbox" value="algebra" checked> Algebra</label>
+            </div>
+        </div>
+        
+        <div class="graph-container">
+            <svg id="graph"></svg>
+        </div>
+        
+        <div class="sidebar">
+            <div id="node-details" class="hidden">
+                <h3>Problem Details</h3>
+                <div id="problem-title"></div>
+                <div id="problem-description"></div>
+                <div id="problem-status"></div>
+                <div id="problem-difficulty"></div>
+                <div id="problem-connections"></div>
+            </div>
+            
+            <div id="connection-details" class="hidden">
+                <h3>Connection Details</h3>
+                <div id="connection-type"></div>
+                <div id="connection-strength"></div>
+                <div id="connection-description"></div>
+            </div>
+        </div>
+        
+        <!-- Modal for editing problems -->
+        <div id="edit-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Problem</h2>
+                <form id="problem-form">
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" required>
+                    
+                    <label for="description">Description (LaTeX supported):</label>
+                    <textarea id="description" rows="4" placeholder="Use $...$ for inline math, $$...$$ for display math"></textarea>
+                    
+                    <label for="field">Field:</label>
+                    <select id="field">
+                        <option value="topology">Topology</option>
+                        <option value="number_theory">Number Theory</option>
+                        <option value="analysis">Analysis</option>
+                        <option value="algebra">Algebra</option>
+                    </select>
+                    
+                    <label for="status">Status:</label>
+                    <select id="status">
+                        <option value="open">Open</option>
+                        <option value="partially_solved">Partially Solved</option>
+                        <option value="solved">Solved</option>
+                    </select>
+                    
+                    <label for="difficulty">Difficulty (1-10):</label>
+                    <input type="range" id="difficulty" min="1" max="10" value="5">
+                    <span id="difficulty-value">5</span>
+                    
+                    <button type="submit">Save</button>
+                    <button type="button" id="cancel">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
